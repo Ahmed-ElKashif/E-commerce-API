@@ -5,7 +5,7 @@ const orderItemSchema = new mongoose.Schema(
   {
     productId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "Product", // Must match your friend's Product model name!
+      ref: "Product", // Must match
       required: [true, "Product ID is required"],
     },
     quantity: {
@@ -22,7 +22,7 @@ const orderItemSchema = new mongoose.Schema(
       required: [true, "Subtotal is required"],
     },
   },
-  { _id: false }, // Keeps the array clean without generating extra _ids for each item
+  { _id: false },
 );
 
 // The Main Order Schema
@@ -33,7 +33,7 @@ const orderSchema = new mongoose.Schema(
       ref: "User",
       required: [true, "Order must belong to a user"],
     },
-    cartItems: [orderItemSchema], // Embed the items directly into the order
+    cartItems: [orderItemSchema],
     shippingAddress: {
       city: { type: String, required: [true, "City is required"] },
       street: { type: String, required: [true, "Street is required"] },
@@ -46,7 +46,7 @@ const orderSchema = new mongoose.Schema(
     },
     shippingPrice: {
       type: Number,
-      default: 50, // Standard shipping cost
+      default: 50,
     },
     totalOrderPrice: {
       type: Number,
@@ -54,7 +54,7 @@ const orderSchema = new mongoose.Schema(
     },
     appliedCoupon: {
       type: String,
-      default: null, // Null if no coupon was used
+      default: null,
     },
     status: {
       type: String,
@@ -62,7 +62,7 @@ const orderSchema = new mongoose.Schema(
       default: "Pending",
     },
   },
-  { timestamps: true }, // Automatically creates 'createdAt' and 'updatedAt'
+  { timestamps: true },
 );
 
 module.exports = mongoose.model("Order", orderSchema);
